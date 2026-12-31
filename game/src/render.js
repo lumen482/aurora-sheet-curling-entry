@@ -95,6 +95,11 @@ export function drawStone(ctx, s) {
   ctx.lineWidth = 1.5;
   ctx.strokeStyle = PALETTE.stoneStroke;
   ctx.stroke();
+  // Specular highlight so the stone reads as a polished granite disc.
+  ctx.beginPath();
+  ctx.arc(s.x - R * 0.35, s.y - R * 0.4, R * 0.3, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+  ctx.fill();
   // Handle and ring.
   ctx.beginPath();
   ctx.arc(s.x, s.y, R * 0.45, 0, Math.PI * 2);

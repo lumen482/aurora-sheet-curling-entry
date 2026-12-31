@@ -100,19 +100,19 @@ function computeAim(state, input) {
 function aiThrow(state) {
   const opponents = state.stones.filter((s) => s.team !== 'ai');
   const inHouse = opponents.filter((s) => distanceToButton(s) < HOUSE.radii[0]);
-  let target, power, curl;
-  if (inHouse.length > 0 && state.rng.next() < 0.62) {
+  const aiHammer = state.hammer === 'ai';
+  // Take out the opponent's closest stone when we have hammer or a clear shot;
+  // otherwise draw toward the button, biased to the side with fewer stones.
+  if (inHouse.length > 0 && (aiHammer || state.rng.next() < 0.6)) {
     const t = inHouse.sort((a, b) => distanceToButton(a) - distanceToButton(b))[0];
-    target = { x: t.x, y: t.y };
-    power = 0.92;
-    curl = state.rng.range(-0.55, 0.55);
-  } else {
-    target = { x: HOUSE.cx + state.rng.range(-45, 45), y: HOUSE.cy + state.rng.range(-60, 60) };
-    power = 0.72 + state.rng.range(0, 0.18);
-    curl = state.rng.range(-0.65, 0.65);
+    const target = { x: t.x, y: t.y };
+    throwStone(state, Math.atan2(target.y - SHEET.hack.y, target.x - SHEET.hack.x), 0.95, state.rng.range(-0.5, 0.5), 'ai');
+    return;
   }
-  const angle = Math.atan2(target.y - SHEET.hack.y, target.x - SHEET.hack.x);
-  throwStone(state, angle, power, curl, 'ai');
+  const left = opponents.filter((s) => s.x < HOUSE.cx).length;
+  const bias = left > opponents.length / 2 ? -45 : 45;
+  const target = { x: HOUSE.cx + state.rng.range(bias - 35, bias + 35), y: HOUSE.cy + state.rng.range(-55, 55) };
+  throwStone(state, Math.atan2(target.y - SHEET.hack.y, target.x - SHEET.hack.x), 0.78 + state.rng.range(0, 0.15), state.rng.range(-0.6, 0.6), 'ai');
 }
 
 function nextTurn(state) {
