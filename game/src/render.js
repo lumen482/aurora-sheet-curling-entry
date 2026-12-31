@@ -248,7 +248,7 @@ export function drawTitle(ctx, state) {
 export function drawEndOver(ctx, state) {
   if (state.screen !== 'play' || state.phase !== 'endOver') return;
   ctx.save();
-  ctx.fillStyle = 'rgba(8, 14, 22, 0.22)';
+  ctx.fillStyle = 'rgba(8, 14, 22, 0.15)';
   ctx.fillRect(0, 0, FIELD.width, FIELD.height);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffffff';
@@ -266,7 +266,7 @@ export function drawEndOver(ctx, state) {
 export function drawOver(ctx, state) {
   if (state.screen !== 'over') return;
   ctx.save();
-  ctx.fillStyle = 'rgba(8, 14, 22, 0.35)';
+  ctx.fillStyle = 'rgba(8, 14, 22, 0.15)';
   ctx.fillRect(0, 0, FIELD.width, FIELD.height);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffffff';
